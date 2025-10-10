@@ -1,9 +1,8 @@
 import { ProjectCardProps } from "@/types/project.interface";
-import { Eye, Send } from "lucide-react";
-import Link from "next/link";
+import { Eye, Github } from "lucide-react";
 
 const ProjectLinksBtn = ({ project }: ProjectCardProps) => {
-  const { liveLink, id } = project || {};
+  const { liveLink, githubLink } = project || {};
   return (
     <>
       <div className="flex justify-between absolute bottom-3 right-3 gap-4">
@@ -16,12 +15,14 @@ const ProjectLinksBtn = ({ project }: ProjectCardProps) => {
           <Eye className="animate-pulse text-white w-5 h-5" />
         </a>
 
-        <Link
-          href={`/project/${id}`}
+        <a
+          href={githubLink}
+          target="_blank"
+          rel="noopener noreferrer"
           className="p-2 rounded-md border-2 border-white hover:scale-110 transition-transform"
         >
-          <Send className="animate-pulse text-white w-5 h-5" />
-        </Link>
+          <Github className="animate-pulse text-white w-5 h-5" />
+        </a>
       </div>
     </>
   );

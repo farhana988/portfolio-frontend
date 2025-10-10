@@ -11,7 +11,7 @@ const ProjectPage = async () => {
       <Heading ti1="My " ti2="Projec" ti3="ts" />
 
       {/* Project Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {projects?.map((project: IProjects) => (
           <ProjectCard key={project.id} project={project} />
         ))}
