@@ -9,3 +9,13 @@ export interface IBlog {
   createdAt: string;
   updatedAt: string;
 }
+export interface BlogCardProps {
+  blog: IBlog;
+  showReadMore?: boolean;
+}
+
+export interface BlogDetailsProps {
+  params: {
+    id: string;
+  };
+}

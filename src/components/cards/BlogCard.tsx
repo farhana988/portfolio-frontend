@@ -6,15 +6,11 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { IBlog } from "@/types/blog.interface";
+import { BlogCardProps } from "@/types/blog.interface";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-interface BlogCardProps {
-  blog: IBlog;
-}
-
-const BlogCard = ({ blog }: BlogCardProps) => {
+const BlogCard = ({ blog, showReadMore = false }: BlogCardProps) => {
   return (
     <Card>
       <CardHeader className="flex items-center gap-4">
@@ -38,17 +34,16 @@ const BlogCard = ({ blog }: BlogCardProps) => {
         <CardTitle className="text-lg font-bold">{blog.title}</CardTitle>
         <CardDescription>{blog.description}</CardDescription>
 
-        <div
-          className="mt-4 text-sm text-blue-600 hover:underline hover:underline-offset-4
-        flex items-center gap-1"
-        >
-          <Link
-            href={`/blogs/${blog.id}`}
-            className=" flex items-center justify-center gap-1"
-          >
-            Read More <ChevronRight size={14} />
-          </Link>
-        </div>
+        {showReadMore && (
+          <div className="mt-4 text-sm text-blue-600 hover:underline hover:underline-offset-4 flex items-center gap-1">
+            <Link
+              href={`/blog/${blog.id}`}
+              className="flex items-center justify-center gap-1"
+            >
+              Read More <ChevronRight size={14} />
+            </Link>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
