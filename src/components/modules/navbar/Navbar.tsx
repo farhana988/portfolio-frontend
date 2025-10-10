@@ -2,8 +2,8 @@
 import React, { useState } from "react";
 import NavLinks from "./NavLinks";
 import Link from "next/link";
-import LoginButton from "@/components/buttons/LoginButton";
 import Hamburger from "./Hamburger";
+import ButtonLink from "@/components/buttons/ButtonLink";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -32,11 +32,11 @@ const Navbar = () => {
 
           <div className="flex items-center space-x-4 lg:space-x-6">
             <div className="hidden lg:block">
-              <LoginButton />
+              <ButtonLink href="/login">Login</ButtonLink>
             </div>
 
             <div className="flex lg:hidden items-center space-x-3">
-              <LoginButton />
+              <ButtonLink href="/login">Login</ButtonLink>
               <Hamburger isOpen={isMobileMenuOpen} toggle={toggleMobileMenu} />
             </div>
           </div>

@@ -12,3 +12,6 @@ export interface IProjects {
   createdAt: string;
   updatedAt: string;
 }
+export interface ProjectCardProps {
+  project: IProjects;
+}

@@ -11,33 +11,34 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 const BlogCard = ({ blog, showReadMore = false }: BlogCardProps) => {
+  const { admin, title, description, id } = blog || {};
   return (
     <Card>
       <CardHeader className="flex items-center gap-4">
         <Avatar>
-          {blog.admin.photo ? (
-            <AvatarImage src={blog.admin.photo} alt={blog.admin.name} />
+          {admin.photo ? (
+            <AvatarImage src={admin.photo} alt={admin.name} />
           ) : (
             <AvatarFallback>
-              {blog.admin.name.charAt(0).toUpperCase()}
+              {admin.name.charAt(0).toUpperCase()}
             </AvatarFallback>
           )}
         </Avatar>
         <div>
-          <p className="text-sm font-medium">{blog.admin.name}</p>
+          <p className="text-sm font-medium">{admin.name}</p>
           <p className="text-xs text-muted-foreground">
             {new Date(blog.createdAt).toLocaleDateString()}
           </p>
         </div>
       </CardHeader>
       <CardContent>
-        <CardTitle className="text-lg font-bold">{blog.title}</CardTitle>
-        <CardDescription>{blog.description}</CardDescription>
+        <CardTitle className="text-lg font-bold">{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
 
         {showReadMore && (
           <div className="mt-4 text-sm text-blue-600 hover:underline hover:underline-offset-4 flex items-center gap-1">
             <Link
-              href={`/blog/${blog.id}`}
+              href={`/blog/${id}`}
               className="flex items-center justify-center gap-1"
             >
               Read More <ChevronRight size={14} />

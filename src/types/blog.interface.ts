@@ -19,3 +19,6 @@ export interface BlogDetailsProps {
     id: string;
   };
 }
+export interface BlogPageProps {
+  isHomePage?: boolean;
+}

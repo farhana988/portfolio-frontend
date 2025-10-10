@@ -3,7 +3,7 @@ import Link from "next/link";
 const navItems = [
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/dashboard", label: "Dashboard" },
+  { href: "/project", label: "Project" },
 ];
 
 const NavLinks = ({ isMobile = false }: { isMobile?: boolean }) => {
