@@ -1,3 +1,4 @@
+import Footer from "@/components/modules/footer/Footer";
 import Navbar from "@/components/modules/navbar/Navbar";
 import React from "react";
 
@@ -12,7 +13,7 @@ const PublicLayout = ({
           {children}
         </div>
 
-        {/* <Footer/> */}
+        <Footer />
       </div>
     </>
   );
