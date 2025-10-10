@@ -2,7 +2,7 @@ import { IProjects } from "@/types/project.interface";
 
 export const fetchProjects = async (): Promise<IProjects[]> => {
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/project`, {
-    cache: "no-store",
+    next: { revalidate: 30 },
   });
 
   if (!res.ok) throw new Error("Failed to fetch projects");
@@ -13,7 +13,7 @@ export const fetchProjects = async (): Promise<IProjects[]> => {
 
 export const fetchProjectById = async (id: string): Promise<IProjects> => {
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/project/${id}`, {
-    cache: "no-store",
+    next: { revalidate: 30 },
   });
 
   if (!res.ok) {

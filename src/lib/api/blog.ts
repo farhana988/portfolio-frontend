@@ -2,7 +2,7 @@ import { IBlog } from "@/types/blog.interface";
 
 export const fetchBlogs = async (): Promise<IBlog[]> => {
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/blog`, {
-    cache: "no-store",
+    next: { revalidate: 30 },
   });
 
   if (!res.ok) {
@@ -15,7 +15,7 @@ export const fetchBlogs = async (): Promise<IBlog[]> => {
 
 export const fetchBlogById = async (id: string): Promise<IBlog> => {
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/blog/${id}`, {
-    cache: "no-store",
+    next: { revalidate: 30 },
   });
 
   if (!res.ok) {

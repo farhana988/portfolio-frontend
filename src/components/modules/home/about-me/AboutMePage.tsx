@@ -4,6 +4,7 @@ import Image from "next/image";
 import React from "react";
 import Skills from "./Skills";
 import Experience from "./Experience";
+import SocialLinks from "@/components/shared/SocialLinks";
 
 const AboutMePage = () => {
   return (
@@ -23,6 +24,9 @@ const AboutMePage = () => {
                   width={320}
                   height={320}
                 />
+              </div>
+              <div className="flex justify-center mt-10">
+                <SocialLinks />
               </div>
             </div>
           </div>
