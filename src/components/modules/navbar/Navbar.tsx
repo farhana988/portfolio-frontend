@@ -32,11 +32,11 @@ const Navbar = () => {
 
           <div className="flex items-center space-x-4 lg:space-x-6">
             <div className="hidden lg:block">
-              <ButtonLink href="/login">Login</ButtonLink>
+              <ButtonLink href="/auth/login">Login</ButtonLink>
             </div>
 
             <div className="flex lg:hidden items-center space-x-3">
-              <ButtonLink href="/login">Login</ButtonLink>
+              <ButtonLink href="/auth/login">Login</ButtonLink>
               <Hamburger isOpen={isMobileMenuOpen} toggle={toggleMobileMenu} />
             </div>
           </div>
