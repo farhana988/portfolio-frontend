@@ -4,7 +4,10 @@ import { X } from "lucide-react";
 import DashboardLinks from "./DashboardLinks";
 import { dashboardNavLinks, SidebarProps } from "@/data/dashboardData";
 
+import { useLogout } from "@/hooks/useLogout";
+
 const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
+  const { logout } = useLogout();
   return (
     <>
       {sidebarOpen && (
@@ -51,7 +54,10 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
 
         {/* Logout */}
         <div className="p-4 border-t border-gray-700">
-          <button className="flex items-center gap-2 w-full px-3 py-2 text-sm font-medium rounded-md hover:bg-red-600 hover:text-white transition-colors text-red-400">
+          <button
+            onClick={logout}
+            className="flex items-center gap-2 w-full px-3 py-2 text-sm font-medium rounded-md hover:bg-red-600 hover:text-white transition-colors text-red-400"
+          >
             Logout
           </button>
         </div>
