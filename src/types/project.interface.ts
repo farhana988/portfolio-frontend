@@ -15,8 +15,3 @@ export interface IProjects {
 export interface ProjectCardProps {
   project: IProjects;
 }
-export interface ProjectDetailsProps {
-  params: {
-    id: string;
-  };
-}

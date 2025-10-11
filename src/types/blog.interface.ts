@@ -14,11 +14,6 @@ export interface BlogCardProps {
   showReadMore?: boolean;
 }
 
-export interface BlogDetailsProps {
-  params: {
-    id: string;
-  };
-}
 export interface BlogPageProps {
   isHomePage?: boolean;
 }
