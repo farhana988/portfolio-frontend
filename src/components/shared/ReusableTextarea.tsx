@@ -16,13 +16,13 @@ type ReusableTextareaProps = {
 const ReusableTextarea = ({
   label,
   name,
-  rows = 5,
+  rows = 3,
   error,
   register,
   validation = {},
 }: ReusableTextareaProps) => {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 w-full">
       <Label className="xl:text-lg" htmlFor={name}>
         {label}
       </Label>

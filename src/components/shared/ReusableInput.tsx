@@ -24,7 +24,7 @@ const ReusableInput = ({
   validation = {},
 }: ReusableInputProps) => {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 w-full">
       <Label className="xl:text-lg" htmlFor={name}>
         {label}
       </Label>

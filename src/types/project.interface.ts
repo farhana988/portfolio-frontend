@@ -15,3 +15,16 @@ export interface IProjects {
 export interface ProjectCardProps {
   project: IProjects;
 }
+export interface ProjectFormInput {
+  id: number;
+  name: string;
+  thumbnail: string;
+  description: string;
+  liveLink: string;
+  githubLink: string;
+  technologies: string;
+  features: string;
+  challenges: string;
+  createdAt: string;
+  updatedAt: string;
+}
