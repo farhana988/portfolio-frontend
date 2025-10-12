@@ -5,9 +5,17 @@ import ReusableInput from "@/components/shared/ReusableInput";
 import ReusableTextarea from "@/components/shared/ReusableTextarea";
 import SubmitButton from "../buttons/SubmitButton";
 import { useBlog } from "@/hooks/useBlog";
+import { IBlog } from "@/types/blog.interface";
+interface BlogFormProps {
+  blog?: IBlog;
+  onSuccess?: (blog: IBlog) => void;
+}
 
-const BlogForm = () => {
-  const { register, handleSubmit, onSubmit, errors, isSubmitting } = useBlog();
+const BlogForm = ({ blog, onSuccess }: BlogFormProps) => {
+  const { register, handleSubmit, onSubmit, errors, isSubmitting } = useBlog({
+    initialBlog: blog,
+    onSuccess,
+  });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -32,7 +40,9 @@ const BlogForm = () => {
         }}
       />
 
-      <SubmitButton isSubmitting={isSubmitting}> Submit</SubmitButton>
+      <SubmitButton isSubmitting={isSubmitting}>
+        {blog ? "Update" : "Create"}
+      </SubmitButton>
     </form>
   );
 };
