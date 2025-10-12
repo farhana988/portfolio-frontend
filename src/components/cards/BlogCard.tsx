@@ -32,8 +32,8 @@ const BlogCard = ({ blog, showReadMore = false }: BlogCardProps) => {
         </div>
       </CardHeader>
       <CardContent>
-        <CardTitle className="text-lg font-bold">{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
+        <CardTitle className="text-lg font-bold break-words">{title}</CardTitle>
+        <CardDescription className="break-words">{description}</CardDescription>
 
         {showReadMore && (
           <div className="mt-4 text-sm text-blue-600 hover:underline hover:underline-offset-4 flex items-center gap-1">

@@ -11,7 +11,6 @@ export const useLogin = () => {
       const { ok, result } = await loginUser(data);
 
       if (ok) {
-        localStorage.setItem("token", result.token);
         showSuccessToast(
           "Login Successful",
           `Welcome back, ${result.name || "user"}!`

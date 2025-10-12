@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const token = request.cookies.get("token")?.value;
-  console.log("Token:", token);
 
   // If the user is NOT authenticated and tries to access /dashboard or its subroutes
   if (!token && request.nextUrl.pathname.startsWith("/dashboard")) {

@@ -4,9 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, LoginFormValues } from "@/lib/validation/loginSchema";
 import ReusableInput from "@/components/shared/ReusableInput";
-import { cn } from "@/lib/utils";
 import { useLogin } from "@/hooks/useLogin";
-import SpinnerButton from "../buttons/SpinnerButton";
+import SubmitButton from "../buttons/SubmitButton";
 
 const LoginForm = () => {
   const { login } = useLogin();
@@ -39,14 +38,7 @@ const LoginForm = () => {
         error={errors.password}
       />
       <div className="flex justify-end">
-        <button
-          type="submit"
-          className={cn(" py-2 px-4 rounded transition border mt-5 lg:mt-10 ", {
-            "opacity-70 pointer-events-none": isSubmitting,
-          })}
-        >
-          {isSubmitting ? <SpinnerButton /> : "Login"}
-        </button>
+        <SubmitButton isSubmitting={isSubmitting}>Login</SubmitButton>
       </div>
     </form>
   );

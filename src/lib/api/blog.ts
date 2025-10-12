@@ -24,3 +24,20 @@ export const fetchBlogById = async (id: string): Promise<IBlog> => {
 
   return res.json();
 };
+
+export async function createBlog(data: IBlog & { adminId: number }) {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/blog`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json();
+    throw new Error(errorData.message || "Failed to create blog");
+  }
+
+  return res.json();
+}

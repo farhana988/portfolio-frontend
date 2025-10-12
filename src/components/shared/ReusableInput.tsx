@@ -12,6 +12,7 @@ type ReusableInputProps = {
   error?: FieldError;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   register: UseFormRegister<any>;
+  validation?: object;
 };
 
 const ReusableInput = ({
@@ -20,6 +21,7 @@ const ReusableInput = ({
   type = "text",
   error,
   register,
+  validation = {},
 }: ReusableInputProps) => {
   return (
     <div className="space-y-3">
@@ -34,7 +36,7 @@ const ReusableInput = ({
             "pl-3 pr-3 py-2 w-full border rounded",
             error && "border-red-500"
           )}
-          {...register(name)}
+          {...register(name, validation)}
         />
       </div>
       {error && <p className="text-sm text-red-500">{error.message}</p>}
