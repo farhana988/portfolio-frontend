@@ -1,9 +1,9 @@
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { IBlog } from "@/types/blog.interface";
-import { createBlog, updateBlog } from "@/lib/api/blog";
+import { createBlog, fetchBlogs, updateBlog } from "@/lib/api/blog";
 import { showErrorToast, showSuccessToast } from "@/lib/toast";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 interface UseBlogProps {
   initialBlog?: IBlog;
@@ -12,6 +12,7 @@ interface UseBlogProps {
 
 export const useBlog = ({ initialBlog, onSuccess }: UseBlogProps = {}) => {
   const router = useRouter();
+  const [blogs, setBlogs] = useState<IBlog[]>([]);
 
   const {
     register,
@@ -22,12 +23,23 @@ export const useBlog = ({ initialBlog, onSuccess }: UseBlogProps = {}) => {
   } = useForm<IBlog>({
     defaultValues: initialBlog || undefined,
   });
+  useEffect(() => {
+    const getBlogs = async () => {
+      const data = await fetchBlogs();
+      setBlogs(data);
+    };
+
+    getBlogs();
+  }, []);
+
+  const removeBlogById = (id: number) => {
+    setBlogs((prev) => prev.filter((blog) => blog.id !== id));
+  };
 
   useEffect(() => {
     if (initialBlog) {
       setValue("title", initialBlog.title);
       setValue("description", initialBlog.description);
-      // Add other fields if any
     }
   }, [initialBlog, setValue]);
 
@@ -36,7 +48,6 @@ export const useBlog = ({ initialBlog, onSuccess }: UseBlogProps = {}) => {
       let result: IBlog;
 
       if (initialBlog?.id) {
-        // Extract only editable fields
         const updateData = {
           title: data.title,
           description: data.description,
@@ -67,5 +78,7 @@ export const useBlog = ({ initialBlog, onSuccess }: UseBlogProps = {}) => {
     onSubmit,
     errors,
     isSubmitting,
+    blogs,
+    removeBlogById,
   };
 };
