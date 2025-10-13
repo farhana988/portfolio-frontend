@@ -8,7 +8,7 @@ interface HeadingProps {
 const Heading = ({ ti1, ti2, ti3, subtitle }: HeadingProps) => {
   return (
     <div
-      className="flex flex-col w-full pl-3 lg:pl-9 mt-6 md:mt-12 lg:mt-20 mb-5
+      className="flex flex-col w-full pt-6 md:pt-12 lg:pt-20 mb-5
      "
     >
       <h1

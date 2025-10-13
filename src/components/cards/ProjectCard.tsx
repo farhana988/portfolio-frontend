@@ -56,7 +56,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           </div>
         </div>
         {/* features */}
-        <div className="mx-5 md:mx-0">
+        <div className="mx-5 md:mx-0 md:mr-1">
           <h3 className="text-base xl:text-xl font-semibold mb-2 opacity-85">
             Features:
           </h3>
