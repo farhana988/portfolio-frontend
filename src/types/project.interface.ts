@@ -28,3 +28,8 @@ export interface ProjectFormInput {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface ProjectFormProps {
+  project?: IProjects;
+  onSuccess?: (project: IProjects) => void;
+}

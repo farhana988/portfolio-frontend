@@ -15,7 +15,10 @@ const BlogTable = () => {
   const { blogs, removeBlogById } = useBlog();
 
   return (
-    <div className="w-full lg:max-w-[730px] xl:max-w-[1110px] 2xl:max-w-[1270px] overflow-x-scroll">
+    <div
+      className="w-full lg:max-w-[730px] xl:max-w-[1110px] 2xl:max-w-[1270px] 
+    overflow-x-scroll mt-10"
+    >
       <Table className="table-auto">
         <TableHeader>
           <TableRow>

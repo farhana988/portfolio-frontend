@@ -10,10 +10,12 @@ const BlogTableRow = ({
   blog: IBlog;
   onDelete: (id: number) => void;
 }) => {
+  const { id, title, description, thumbnail } = blog || {};
   return (
-    <TableRow key={blog.id}>
-      <TableCell>{blog.title}</TableCell>
-      <TableCell>{blog.description.slice(0, 50)}...</TableCell>
+    <TableRow key={id}>
+      <TableCell>{title}</TableCell>
+      <TableCell>{description.slice(0, 50)}...</TableCell>
+      <TableCell>{thumbnail.slice(0, 50)}...</TableCell>
       <TableCell>{new Date(blog.createdAt).toLocaleDateString()}</TableCell>
       <TableCell className="flex gap-4">
         <BlogAction blog={blog} onDelete={onDelete} />

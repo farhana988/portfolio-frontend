@@ -1,12 +1,13 @@
+import Heading from "@/components/shared/Heading";
 import BlogTable from "@/components/tables/BlogTable";
 import React from "react";
 
 const MyCreatedBlogs = () => {
   return (
-    <div className="py-4">
-      <h1 className="text-2xl font-bold mb-4">My Created Blogs</h1>
+    <>
+      <Heading ti1="My " ti2="Created " ti3=" Blogs" />
       <BlogTable />
-    </div>
+    </>
   );
 };
 

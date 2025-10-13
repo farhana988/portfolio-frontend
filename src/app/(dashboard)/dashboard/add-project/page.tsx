@@ -1,10 +1,11 @@
 import ProjectForm from "@/components/forms/ProjectForm";
+import Heading from "@/components/shared/Heading";
 import React from "react";
 
 const AddProject = () => {
   return (
-    <div className="max-w-5xl mx-auto py-4">
-      <h2 className="text-2xl font-semibold mb-6">Add Project</h2>
+    <div className="max-w-5xl mx-auto">
+      <Heading ti1="Ad" ti2="d Proje" ti3="ct" />
       <ProjectForm />
     </div>
   );

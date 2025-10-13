@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navItems = [
   { href: "/about", label: "About" },
@@ -7,6 +8,8 @@ const navItems = [
 ];
 
 const NavLinks = ({ isMobile = false }: { isMobile?: boolean }) => {
+  const pathname = usePathname();
+
   return (
     <ul
       className={`${
@@ -15,16 +18,24 @@ const NavLinks = ({ isMobile = false }: { isMobile?: boolean }) => {
           : "flex space-x-8 items-center"
       }`}
     >
-      {navItems.map(({ href, label }) => (
-        <li key={href}>
-          <Link
-            href={href}
-            className="text-sm font-semibold uppercase transition-colors duration-200"
-          >
-            {label}
-          </Link>
-        </li>
-      ))}
+      {navItems.map(({ href, label }) => {
+        const isActive = pathname === href;
+
+        return (
+          <li key={href}>
+            <Link
+              href={href}
+              className={`text-sm font-semibold uppercase transition-colors duration-200 ${
+                isActive
+                  ? "underline underline-offset-4 italic"
+                  : "hover:underline hover:underline-offset-4"
+              }`}
+            >
+              {label}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 };

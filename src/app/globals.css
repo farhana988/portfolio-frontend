@@ -41,7 +41,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-lbtn: var(--coral);
+  --color-coral: var(--coral);
 }
 
 :root {

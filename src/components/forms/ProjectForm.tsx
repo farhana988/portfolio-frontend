@@ -3,14 +3,10 @@
 import ReusableInput from "../shared/ReusableInput";
 import { useProject } from "@/hooks/useProject";
 import SubmitButton from "../buttons/SubmitButton";
-import { IProjects } from "@/types/project.interface";
+import { ProjectFormProps } from "@/types/project.interface";
 import ReusableTextarea from "../shared/ReusableTextarea";
 import { FieldError } from "react-hook-form";
 
-interface ProjectFormProps {
-  project?: IProjects;
-  onSuccess?: (project: IProjects) => void;
-}
 const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
   const { register, handleSubmit, onSubmit, errors, isSubmitting } = useProject(
     {
@@ -20,7 +16,7 @@ const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
   );
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-10">
       <div className="flex gap-5 flex-col md:flex-row">
         <ReusableInput
           label="Project Name"
@@ -32,6 +28,7 @@ const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
         <ReusableInput
           label="Thumbnail URL"
           name="thumbnail"
+          type="url"
           register={register}
           error={errors.thumbnail}
           validation={{ required: "Thumbnail URL is required" }}
@@ -43,14 +40,26 @@ const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
           name="liveLink"
           register={register}
           error={errors.liveLink}
-          validation={{ required: "Live link is required" }}
+          validation={{
+            required: "Live link is required",
+            pattern: {
+              value: /^(https?:\/\/[^\s$.?#].[^\s]*)$/i,
+              message: "Enter a valid URL",
+            },
+          }}
         />
         <ReusableInput
           label="GitHub Repository URL"
           name="githubLink"
           register={register}
           error={errors.githubLink}
-          validation={{ required: "GitHub link is required" }}
+          validation={{
+            required: "GitHub link is required",
+            pattern: {
+              value: /^(https?:\/\/[^\s$.?#].[^\s]*)$/i,
+              message: "Enter a valid URL",
+            },
+          }}
         />
       </div>
       <div className="flex gap-5 flex-col md:flex-row">
@@ -93,7 +102,7 @@ const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
         />
       </div>
       <SubmitButton isSubmitting={isSubmitting}>
-        {project ? "Update" : "Create"}
+        {project ? "Update Project" : "Add Project"}
       </SubmitButton>
     </form>
   );

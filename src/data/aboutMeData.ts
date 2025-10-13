@@ -16,14 +16,14 @@ export const experiences: Experience[] = [
   {
     role: "Frontend Developer",
     company: "Tech Solutions Inc.",
-    period: "2022 - Present",
+    period: "2024 - Present",
     details:
       "Developed responsive web applications using React, Tailwind CSS, and integrated APIs to enhance user experience.",
   },
   {
     role: "Full-stack Developer",
     company: "Innovate Labs",
-    period: "2020 - 2022",
+    period: "2023 - 2024",
     details:
       "Built and maintained scalable full-stack applications with Node.js backend and React frontend.",
   },

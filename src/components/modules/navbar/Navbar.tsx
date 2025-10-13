@@ -1,9 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import NavLinks from "./NavLinks";
-import Link from "next/link";
 import Hamburger from "./Hamburger";
 import ButtonLink from "@/components/buttons/ButtonLink";
+import NavbarLogo from "./NavbarLogo";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -17,14 +17,7 @@ const Navbar = () => {
       <div className="relative px-4 lg:px-6">
         <div className="flex items-center justify-between h-16 relative">
           {/* Logo - Left */}
-          <div className="flex-shrink-0">
-            <Link
-              href="/"
-              className="text-2xl xl:text-3xl font-bold tracking-wide"
-            >
-              Portfolio
-            </Link>
-          </div>
+          <NavbarLogo />
 
           <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2">
             <NavLinks />

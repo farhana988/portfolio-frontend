@@ -1,5 +1,4 @@
 import { ExperienceProps } from "@/data/aboutMeData";
-import React from "react";
 
 const Experience = ({ experiences }: ExperienceProps) => {
   return (
@@ -7,7 +6,14 @@ const Experience = ({ experiences }: ExperienceProps) => {
       <h2 className="text-xl font-semibold mb-6">Experience</h2>
       <div className="space-y-6">
         {experiences.map(({ role, company, period, details }, idx) => (
-          <div key={idx} className="border-l-4 pl-4">
+          <div key={idx} className="relative pl-6">
+            <span
+              className="absolute left-0 top-0 h-full w-1 rounded"
+              style={{
+                background: "linear-gradient(180deg, #ff6f61, #b84438)",
+              }}
+            ></span>
+
             <h3 className="font-medium">{role}</h3>
             <p className="text-xs text-gray-600 italic">
               {company} | {period}
