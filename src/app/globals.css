@@ -174,3 +174,7 @@
 .animate-bounce-dot {
   animation: bounceDot 1.2s infinite ease-in-out;
 }
+body {
+  background-color: #f0f0f0;
+  color: #333;
+}

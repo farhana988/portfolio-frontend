@@ -6,7 +6,7 @@ const ProjectTechFeatures = ({ project }: ProjectCardProps) => {
     <>
       {/* technologies */}
       <div>
-        <h3 className="text-lg xl:text-2xl font-semibold mb-2 opacity-85">
+        <h3 className="text-lg xl:text-2xl font-semibold mb-2 ">
           Technologies:
         </h3>
         <ul className="list-disc pl-5">
@@ -19,9 +19,7 @@ const ProjectTechFeatures = ({ project }: ProjectCardProps) => {
       </div>
       {/* features */}
       <div>
-        <h3 className="text-lg xl:text-2xl font-semibold mb-2 opacity-85">
-          Features:
-        </h3>
+        <h3 className="text-lg xl:text-2xl font-semibold mb-2 ">Features:</h3>
         <ul className="list-disc pl-5">
           {features.map((feature: string, index: number) => (
             <li key={index} className="text-sm xl:text-lg opacity-70">

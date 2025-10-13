@@ -29,7 +29,7 @@ const BlogDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
             All Blogs
           </h2>
           <div className="flex flex-col gap-5">
-            {allBlogs?.map((blog: IBlog) => (
+            {allBlogs?.slice(0, 4).map((blog: IBlog) => (
               <BlogCard key={blog.id} blog={blog} isAdminInfo={true} />
             ))}
           </div>

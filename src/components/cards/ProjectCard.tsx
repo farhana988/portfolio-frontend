@@ -7,11 +7,11 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
     project || {};
 
   return (
-    <div className="max-w-full overflow-hidden shadow-md rounded-xl bg-white">
+    <div className="max-w-full overflow-hidden shadow-md rounded bg-white">
       <section className="flex flex-col md:flex-row gap-5 md:items-center">
         {/* Image section */}
         <div
-          className="relative h-52 lg:h-64 rounded-t-xl w-full md:w-10/12 
+          className="relative h-52 lg:h-64 w-full md:w-10/12 rounded 
           md:max-w-[500px] lg:max-w-[337px] xl:max-w-[450px]"
           style={{
             backgroundImage: `url(${thumbnail})`,
@@ -57,9 +57,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         </div>
         {/* features */}
         <div className="mx-5 md:mx-0 md:mr-1">
-          <h3 className="text-base xl:text-xl font-semibold mb-2 opacity-85">
-            Features:
-          </h3>
+          <h3 className="text-base xl:text-xl font-semibold mb-2">Features:</h3>
           <ul className="list-disc pl-5">
             {features.map((feature: string, index: number) => (
               <li
@@ -75,9 +73,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
       {/* des */}
 
       <div className="text-sm lg:text-base mx-5 my-3">
-        <span className="text-base xl:text-xl font-semibold opacity-85">
-          Description:
-        </span>
+        <span className="text-base xl:text-xl font-semibold">Description:</span>
         <p className="opacity-70 text-xs md:text-sm xl:text-base mt-2">
           {description.slice(0, 100)}
         </p>

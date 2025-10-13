@@ -11,7 +11,7 @@ const DashboardLayout = ({
       shadow-2xl"
     >
       <SidebarWrapper />
-      <section className="flex-1 px-5">{children}</section>
+      <section className="flex-1 px-5 bg-white">{children}</section>
     </div>
   );
 };

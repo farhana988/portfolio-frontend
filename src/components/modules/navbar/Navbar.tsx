@@ -13,7 +13,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/30 backdrop-blur-md shadow-md mx-auto max-w-[1600px]">
+    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-md mx-auto max-w-[1600px]">
       <div className="relative px-4 lg:px-6">
         <div className="flex items-center justify-between h-16 relative">
           {/* Logo - Left */}

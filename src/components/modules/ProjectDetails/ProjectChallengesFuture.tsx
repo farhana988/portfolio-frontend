@@ -6,7 +6,7 @@ const ProjectChallengesFuture = ({ project }: ProjectCardProps) => {
     <>
       {/* description */}
       <div className="text-sm lg:text-lg my-6 md:pr-10 ">
-        <span className="text-lg xl:text-2xl font-semibold  opacity-85">
+        <span className="text-lg xl:text-2xl font-semibold  ">
           Description: {}
         </span>{" "}
         <br />
@@ -15,9 +15,7 @@ const ProjectChallengesFuture = ({ project }: ProjectCardProps) => {
 
       {/* Challenges */}
       <div className="">
-        <h3 className="text-lg xl:text-2xl font-semibold mb-2 opacity-85">
-          Challenges:
-        </h3>
+        <h3 className="text-lg xl:text-2xl font-semibold mb-2 ">Challenges:</h3>
         <ul className="list-disc pl-5">
           {challenges.map((challenge, index) => (
             <li key={index} className="text-sm xl:text-lg opacity-70 md:pr-10 ">
@@ -30,7 +28,7 @@ const ProjectChallengesFuture = ({ project }: ProjectCardProps) => {
       {/* Future Plans */}
       {futurePlans && futurePlans.length > 0 && (
         <div className="lg:mt-6">
-          <h3 className="text-lg xl:text-2xl font-semibold mb-2 opacity-85">
+          <h3 className="text-lg xl:text-2xl font-semibold mb-2 ">
             Future Plans:
           </h3>
           <ul className="list-disc pl-5">

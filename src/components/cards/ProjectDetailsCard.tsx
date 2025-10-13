@@ -7,7 +7,7 @@ import ProjectChallengesFuture from "../modules/ProjectDetails/ProjectChallenges
 
 const ProjectDetailsCard = ({ project }: ProjectCardProps) => {
   return (
-    <div className="p-6 lg:p-10 shadow-md rounded-2xl ">
+    <div className="p-6 lg:p-10 ">
       <section className="flex flex-col lg:flex-row gap-6 xl:gap-10 lg:items-center">
         <div className="relative lg:w-2/3">
           {/* image */}
