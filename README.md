@@ -2,7 +2,7 @@
 
 This is the **frontend** for the personal portfolio project. It is built using **Next.js**, **TypeScript**, and **Tailwind CSS**, and serves as the public-facing website and owner dashboard UI.
 
-- **Live Link** -
+- **Live Link** - https://portfolio-fronend-one.vercel.app
 
 ## ![Homepage Preview](https://i.ibb.co.com/g8fzVN1/portfolio.png)
 
@@ -44,7 +44,6 @@ Overall, the frontend delivers a seamless user experience that balances performa
 - **Framework**: [Next.js](https://nextjs.org/)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **API Communication**: Axios
 - **Notifications**: react-hot-toast
 - **Auth**: JWT-based (stored in HTTP-only cookies)
 

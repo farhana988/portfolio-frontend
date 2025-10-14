@@ -15,12 +15,15 @@ const ProjectAction = ({ project, onDelete }: ProjectActionProps) => {
     try {
       await deleteProject(id);
       onDelete(id);
-      showSuccessToast("Blog deleted", "The blog was deleted successfully.");
+      showSuccessToast(
+        "project deleted",
+        "The project was deleted successfully."
+      );
     } catch (error) {
-      console.error("Failed to delete blog:", error);
+      console.error("Failed to delete project:", error);
       showErrorToast(
         "Deletion failed",
-        "There was an error deleting the blog."
+        "There was an error deleting the project."
       );
     }
   };

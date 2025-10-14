@@ -5,8 +5,7 @@ import { fetchBlogById, fetchBlogs } from "@/lib/api/blog";
 import { IBlog } from "@/types/blog.interface";
 
 export const generateStaticParams = async () => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/blog`);
-  const data = await res.json();
+  const data = await fetchBlogs();
   return data.slice(0, 5).map((blog: IBlog) => ({
     id: String(blog.id),
   }));
@@ -29,7 +28,7 @@ const BlogDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
             All Blogs
           </h2>
           <div className="flex flex-col gap-5">
-            {allBlogs?.slice(0, 4).map((blog: IBlog) => (
+            {allBlogs?.map((blog: IBlog) => (
               <BlogCard key={blog.id} blog={blog} isAdminInfo={true} />
             ))}
           </div>

@@ -74,7 +74,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
       <div className="text-sm lg:text-base mx-5 my-3">
         <span className="text-base xl:text-xl font-semibold">Description:</span>
-        <p className="opacity-70 text-xs md:text-sm xl:text-base mt-2">
+        <p className="opacity-70 text-xs md:text-sm xl:text-base mt-2 break-words">
           {description.slice(0, 100)}
         </p>
       </div>

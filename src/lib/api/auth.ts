@@ -1,7 +1,7 @@
 import { LoginFormValues } from "../validation/loginSchema";
 
 export const loginUser = async (data: LoginFormValues) => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/login`, {
+  const res = await fetch(`/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
@@ -13,17 +13,12 @@ export const loginUser = async (data: LoginFormValues) => {
 };
 
 export const logoutUser = async () => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/logout`, {
+  const res = await fetch(`/api/auth/logout`, {
     method: "POST",
     credentials: "include",
   });
 
-  let result;
-  try {
-    result = await res.json();
-  } catch {
-    result = null;
-  }
+  const result = await res.json();
 
   return { ok: res.ok, result };
 };

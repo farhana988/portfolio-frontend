@@ -6,7 +6,7 @@ const ProjectChallengesFuture = ({ project }: ProjectCardProps) => {
     <>
       {/* description */}
       <div className="text-sm lg:text-lg my-6 md:pr-10 ">
-        <span className="text-lg xl:text-2xl font-semibold  ">
+        <span className="text-lg xl:text-2xl font-semibold  break-words">
           Description: {}
         </span>{" "}
         <br />

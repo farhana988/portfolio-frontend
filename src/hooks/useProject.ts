@@ -22,7 +22,6 @@ export const useProject = ({
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-    setValue,
   } = useForm<ProjectFormInput>({
     defaultValues: {
       name: initialProject?.name || "",
@@ -33,8 +32,6 @@ export const useProject = ({
       technologies: initialProject?.technologies?.join(", ") || "",
       features: initialProject?.features?.join("\n") || "",
       challenges: initialProject?.challenges?.join("\n") || "",
-      createdAt: initialProject?.createdAt || "",
-      updatedAt: initialProject?.updatedAt || "",
     },
   });
 
@@ -50,13 +47,6 @@ export const useProject = ({
   const removeProjectById = (id: number) => {
     setProjects((prev) => prev.filter((project) => project.id !== id));
   };
-
-  useEffect(() => {
-    if (initialProject) {
-      setValue("name", initialProject.name);
-      setValue("description", initialProject.description);
-    }
-  }, [initialProject, setValue]);
 
   const onSubmit = async (data: ProjectFormInput) => {
     const formattedProject: IProjects = {
@@ -74,6 +64,7 @@ export const useProject = ({
         .map((c) => c.trim())
         .filter(Boolean),
     };
+    console.log("Formatted project to be sent:", formattedProject);
 
     try {
       let result: IProjects;
@@ -81,10 +72,11 @@ export const useProject = ({
       if (initialProject?.id) {
         result = await updateProject(initialProject.id, formattedProject);
         showSuccessToast("Project updated successfully!");
-        console.log(result);
+        // console.log(result);
       } else {
         result = await createProject(formattedProject);
         showSuccessToast("Project created successfully!");
+        console.log("create", result);
         reset();
       }
 

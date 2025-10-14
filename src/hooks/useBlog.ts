@@ -40,6 +40,7 @@ export const useBlog = ({ initialBlog, onSuccess }: UseBlogProps = {}) => {
     if (initialBlog) {
       setValue("title", initialBlog.title);
       setValue("description", initialBlog.description);
+      setValue("thumbnail", initialBlog.thumbnail);
     }
   }, [initialBlog, setValue]);
 
@@ -56,7 +57,7 @@ export const useBlog = ({ initialBlog, onSuccess }: UseBlogProps = {}) => {
         result = await updateBlog(initialBlog.id, updateData);
         showSuccessToast("Blog updated successfully!");
       } else {
-        result = await createBlog({ ...data, adminId: 3 });
+        result = await createBlog({ ...data, adminId: 1 });
         showSuccessToast("Blog created successfully!");
         reset();
       }
